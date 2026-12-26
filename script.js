@@ -1,5 +1,6 @@
 const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
+const stage = document.querySelector(".stage");
 
 let x = 0;
 let y = 0;
@@ -20,9 +21,12 @@ document.onkeydown = function (event) {
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
 
+    stage.className = "stage";
+
     for (const candy of candies) {
         if (x === candy.offsetLeft && y === candy.offsetTop) {
             candy.classList.add("big");
+            stage.classList.add("open-" + candy.id);
         } else {
             candy.classList.remove("big");
         }
