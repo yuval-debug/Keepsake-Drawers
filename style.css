@@ -116,17 +116,6 @@ body {
     border: 0;
 }
 
-.santa-lists {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.santa-lists ul {
-    margin: 6px 0 0;
-    padding-left: 18px;
-}
-
 .magnifying-glass {
     position: absolute;
     top: -10px;
@@ -392,4 +381,71 @@ body {
 
 #pull-right::after {
     bottom: 10px;
+}
+
+.santa-lists {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+}
+
+.santa-lists ul {
+    margin: 4px 0 0;
+    padding-left: 16px;
+}
+
+.mission-box {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(36, 20, 12, 0.35);
+    text-align: center;
+}
+
+.mission-question {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.mission-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.mission-actions button {
+    border: 2px solid #8c1d24;
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #fff8ee;
+    color: #24140c;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.mission-actions button:hover {
+    transform: scale(1.06);
+    background: #ffd43b;
+}
+
+@keyframes santaPopIn {
+    0% {
+        opacity: 0;
+        transform: translateY(8px) scale(0.8);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.santa-pop {
+    animation: santaPopIn 0.45s ease forwards;
 }

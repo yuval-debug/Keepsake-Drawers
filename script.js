@@ -2,6 +2,10 @@ const glass = document.querySelector(".magnifying-glass");
 const candies = document.querySelectorAll(".object");
 const stage = document.querySelector(".stage");
 const desk = document.querySelector(".desk");
+const niceList = document.getElementById("nice-list");
+const naughtyList = document.getElementById("naughty-list");
+const yesBtn = document.getElementById("approve-yes");
+const noBtn = document.getElementById("approve-no");
 
 let x = 0;
 let y = 0;
@@ -13,6 +17,38 @@ let dragOffsetY = 0;
 if (glass) {
     glass.style.cursor = "grab";
     glass.style.touchAction = "none";
+}
+
+function addReviewerEntry(approved) {
+    const targetList = approved ? niceList : naughtyList;
+    if (!targetList) return;
+
+    const enteredName = window.prompt(
+        approved
+            ? "Nice list unlocked! What is your name, reviewer?"
+            : "Naughty list! What is your name, reviewer?"
+    );
+
+    const reviewerName = enteredName && enteredName.trim() ? enteredName.trim() : "Reviewer";
+    const item = document.createElement("li");
+    item.textContent = approved
+        ? `${reviewerName} (approved mission)`
+        : `${reviewerName} (denied mission)`;
+    item.classList.add("santa-pop");
+
+    targetList.appendChild(item);
+}
+
+if (yesBtn) {
+    yesBtn.addEventListener("click", function () {
+        addReviewerEntry(true);
+    });
+}
+
+if (noBtn) {
+    noBtn.addEventListener("click", function () {
+        addReviewerEntry(false);
+    });
 }
 
 function render() {
