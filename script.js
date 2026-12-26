@@ -67,6 +67,6 @@ window.addEventListener("mouseup", function () {
     if (!isDragging) return;
     isDragging = false;
     clampAndRender();
-
 });
+
 clampAndRender();
