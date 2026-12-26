@@ -5,9 +5,19 @@ const desk = document.querySelector(".desk");
 
 let x = 0;
 let y = 0;
+let activeId = "";
 let isDragging = false;
+let dragOffsetX = 0;
+let dragOffsetY = 0;
 
-function clampAndRender() {
+if (glass) {
+    glass.style.cursor = "grab";
+    glass.style.touchAction = "none";
+}
+
+function render() {
+    if (!glass || !stage) return;
+
     if (x < 0) x = 0;
     if (x > 600) x = 600;
     if (y < 0) y = 0;
@@ -16,18 +26,38 @@ function clampAndRender() {
     glass.style.left = x - 10 + "px";
     glass.style.top = y - 10 + "px";
 
-    stage.className = "stage";
+    const glassLeft = glass.offsetLeft;
+    const glassRight = glassLeft + glass.offsetWidth;
+    const glassTop = glass.offsetTop;
+    const glassBottom = glassTop + glass.offsetHeight;
+
+    let matchedId = "";
 
     for (const candy of candies) {
-        const nearObject =
-            Math.abs(x - candy.offsetLeft) <= 20 &&
-            Math.abs(y - candy.offsetTop) <= 20;
+        const objLeft = candy.offsetLeft;
+        const objRight = objLeft + candy.offsetWidth;
+        const objTop = candy.offsetTop;
+        const objBottom = objTop + candy.offsetHeight;
 
-        if (nearObject) {
+        const overlaps =
+            glassRight >= objLeft &&
+            glassLeft <= objRight &&
+            glassBottom >= objTop &&
+            glassTop <= objBottom;
+
+        if (overlaps && !matchedId) {
             candy.classList.add("big");
-            stage.classList.add("open-" + candy.id);
+            matchedId = candy.id;
         } else {
             candy.classList.remove("big");
+        }
+    }
+
+    if (matchedId !== activeId) {
+        activeId = matchedId;
+        stage.className = "stage";
+        if (activeId) {
+            stage.classList.add("open-" + activeId);
         }
     }
 }
@@ -42,31 +72,46 @@ window.addEventListener("keydown", function (event) {
     if (event.key === "ArrowLeft") x -= 10;
     if (event.key === "ArrowRight") x += 10;
 
-    clampAndRender();
+    render();
 });
 
-glass.addEventListener("mousedown", function (event) {
-    event.preventDefault();
-    isDragging = true;
-});
+if (glass && desk) {
+    glass.addEventListener("pointerdown", function (event) {
+        event.preventDefault();
+        isDragging = true;
+        glass.style.cursor = "grabbing";
+        glass.setPointerCapture(event.pointerId);
 
-window.addEventListener("mousemove", function (event) {
-    if (!isDragging) return;
+        const glassRect = glass.getBoundingClientRect();
+        dragOffsetX = event.clientX - glassRect.left;
+        dragOffsetY = event.clientY - glassRect.top;
+    });
 
-    const rect = desk.getBoundingClientRect();
-    const rawX = event.clientX - rect.left - 40;
-    const rawY = event.clientY - rect.top - 40;
+    glass.addEventListener("pointermove", function (event) {
+        if (!isDragging) return;
 
-    x = Math.round(rawX / 10) * 10;
-    y = Math.round(rawY / 10) * 10;
+        const deskRect = desk.getBoundingClientRect();
+        const nextLeft = event.clientX - deskRect.left - dragOffsetX;
+        const nextTop = event.clientY - deskRect.top - dragOffsetY;
 
-    clampAndRender();
-});
+        x = nextLeft + 10;
+        y = nextTop + 10;
 
-window.addEventListener("mouseup", function () {
-    if (!isDragging) return;
-    isDragging = false;
-    clampAndRender();
-});
+        render();
+    });
 
-clampAndRender();
+    function endDrag(event) {
+        if (!isDragging) return;
+        isDragging = false;
+        glass.style.cursor = "grab";
+        if (event && glass.hasPointerCapture(event.pointerId)) {
+            glass.releasePointerCapture(event.pointerId);
+        }
+        render();
+    }
+
+    glass.addEventListener("pointerup", endDrag);
+    glass.addEventListener("pointercancel", endDrag);
+}
+
+render();
