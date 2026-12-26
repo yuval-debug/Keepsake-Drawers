@@ -7,12 +7,70 @@ body {
     background: #132a1e;
     overflow: hidden;
     font-family: Arial, sans-serif;
+    position: relative;
+}
+
+.christmas-tree {
+    position: fixed;
+    left: 36px;
+    bottom: 24px;
+    width: 170px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tree-star {
+    color: #ffd43b;
+    font-size: 28px;
+    line-height: 1;
+    margin-bottom: -6px;
+    z-index: 2;
+}
+
+.tree-tier {
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #1e6b3b;
+}
+
+.tier-top {
+    border-left-width: 34px;
+    border-right-width: 34px;
+    border-bottom-width: 56px;
+}
+
+.tier-mid {
+    border-left-width: 54px;
+    border-right-width: 54px;
+    border-bottom-width: 72px;
+    margin-top: -18px;
+}
+
+.tier-bottom {
+    border-left-width: 76px;
+    border-right-width: 76px;
+    border-bottom-width: 88px;
+    margin-top: -22px;
+}
+
+.tree-trunk {
+    width: 28px;
+    height: 30px;
+    background: #5c3317;
+    border-radius: 0 0 4px 4px;
 }
 
 .stage {
     position: relative;
     width: 708px;
     height: 408px;
+    z-index: 1;
     transition: transform 0.6s;
 }
 
@@ -56,6 +114,17 @@ body {
 
 .drawer iframe {
     border: 0;
+}
+
+.santa-lists {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.santa-lists ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
 }
 
 .magnifying-glass {

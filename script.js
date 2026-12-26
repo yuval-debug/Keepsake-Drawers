@@ -5,8 +5,10 @@ const stage = document.querySelector(".stage");
 let x = 0;
 let y = 0;
 
-document.onkeydown = function (event) {
+window.addEventListener("keydown", function (event) {
     if (!event.key.includes("Arrow")) return;
+
+    event.preventDefault();
 
     if (event.key === "ArrowUp") y -= 10;
     if (event.key === "ArrowDown") y += 10;
@@ -31,4 +33,4 @@ document.onkeydown = function (event) {
             candy.classList.remove("big");
         }
     }
-};
+});
